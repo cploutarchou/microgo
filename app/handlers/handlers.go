@@ -1,15 +1,13 @@
 package handlers
 
 import (
-	"app/data"
 	"github.com/CloudyKit/jet/v6"
 	"github.com/cploutarchou/microGo"
 	"net/http"
 )
 
 type Handlers struct {
-	APP    *microGo.MicroGo
-	Models data.Models
+	APP *microGo.MicroGo
 }
 
 // Home Request Handler for home package.
