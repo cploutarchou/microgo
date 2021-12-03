@@ -1,7 +1,6 @@
 package main
 
 import (
-	"app/data"
 	"app/handlers"
 	"github.com/cploutarchou/microGo"
 	"log"
@@ -22,17 +21,15 @@ func initApplication() *application {
 	}
 
 	rap.AppName = "app"
-	appHandlers := &handlers.Handlers{
+	addHandlers := &handlers.Handlers{
 		APP: rap,
 	}
 
 	app := &application{
 		App:      rap,
-		Handlers: appHandlers,
+		Handlers: addHandlers,
 	}
 	app.App.Routes = app.routes()
-	app.Models = data.New(app.App.DB.Pool)
-	appHandlers.Models = app.Models
 
 	return app
 }
