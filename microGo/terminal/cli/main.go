@@ -35,7 +35,7 @@ func main() {
 		if err != nil {
 			gracefullyExit(err)
 		}
-		message = "Migration successfully completed."
+		message = "Migrations successfully migrated!"
 
 	case "make":
 		if arg2 == "" {
