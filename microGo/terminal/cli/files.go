@@ -2,20 +2,15 @@ package main
 
 import (
 	"embed"
-	"errors"
 	"io/ioutil"
-	"os"
 )
 
 //go:embed templates
-var templateFS embed.FS
+var templatesFS embed.FS
 
-func copyTemplateFile(templatePath, targetFile string) error {
-	if fileExists(targetFile) {
-		return errors.New(targetFile + " already exists!")
-	}
+func copyTemplateFile(templatesPath, targetFile string) error {
 
-	data, err := templateFS.ReadFile(templatePath)
+	data, err := templatesFS.ReadFile(templatesPath)
 	if err != nil {
 		gracefullyExit(err)
 	}
@@ -24,21 +19,13 @@ func copyTemplateFile(templatePath, targetFile string) error {
 	if err != nil {
 		gracefullyExit(err)
 	}
-
 	return nil
 }
 
-func copyDataToFile(data []byte, to string) error {
-	err := ioutil.WriteFile(to, data, 0644)
+func copyDataToFile(data []byte, toFile string) error {
+	err := ioutil.WriteFile(toFile, data, 0644)
 	if err != nil {
 		return err
 	}
 	return nil
-}
-
-func fileExists(fileToCheck string) bool {
-	if _, err := os.Stat(fileToCheck); os.IsNotExist(err) {
-		return false
-	}
-	return true
 }
