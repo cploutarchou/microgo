@@ -34,7 +34,10 @@ func (v *Validation) AddError(key, message string) {
 
 func (v *Validation) Has(field string, r *http.Request) bool {
 	x := r.Form.Get(field)
-	return x != ""
+	if x == "" {
+		return false
+	}
+	return true
 }
 
 func (v *Validation) Required(r *http.Request, fields ...string) {
